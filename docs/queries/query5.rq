@@ -1,0 +1,14 @@
+# the HDI of each country Typhoon Haiyan hit, in the storm's year
+PREFIX v: <https://w3id.org/storms/vocab/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX unit_features: <https://w3id.org/storms/vocab/unit_features/>
+PREFIX hdi: <https://w3id.org/storms/vocab/hdi/>
+
+SELECT DISTINCT ?country ?hdi WHERE {
+  ?t rdfs:label "HAIYAN 2013" .
+  ?x a v:UnitExposure ; v:track ?t ; v:country ?c ; unit_features:disasterno ?record .
+  ?h a v:HumanDevelopment ; v:country ?c ; hdi:year ?y ; hdi:hdi ?hdi .
+  FILTER(?y = xsd:integer(SUBSTR(STR(?record), 1, 4)))
+  ?c rdfs:label ?country .
+}

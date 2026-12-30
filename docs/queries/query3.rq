@@ -1,0 +1,13 @@
+# strongest matched cyclones where they struck (their strongest wind at the closest point over their units), and their tracks
+PREFIX v: <https://w3id.org/storms/vocab/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX unit_features: <https://w3id.org/storms/vocab/unit_features/>
+
+SELECT ?storm ?track (MAX(?wind) AS ?peak) WHERE {
+  ?x a v:UnitExposure ; v:event ?e ; v:track ?t ; unit_features:raw__ibtracs__wind__knots__closest ?wind .
+  ?e rdfs:label ?storm .
+  ?t rdfs:label ?track .
+}
+GROUP BY ?storm ?track
+ORDER BY DESC(?peak)
+LIMIT 5

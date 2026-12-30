@@ -1,0 +1,15 @@
+# deaths, people affected and damage that EM-DAT records for Typhoon Haiyan in each country it hit (only in the graph built from the user's own EM-DAT export)
+PREFIX v: <https://w3id.org/storms/vocab/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX emdat: <https://w3id.org/storms/vocab/emdat/>
+
+SELECT DISTINCT ?country ?deaths ?affected ?damage WHERE {
+  ?t rdfs:label "HAIYAN 2013" .
+  ?x a v:UnitExposure ; v:track ?t ; v:event ?e .
+  ?r a v:DisasterRecord ; v:event ?e ; v:country ?c .
+  OPTIONAL { ?r emdat:deaths ?deaths }
+  OPTIONAL { ?r emdat:total_affected ?affected }
+  OPTIONAL { ?r emdat:total_damage_usd ?damage }
+  ?c rdfs:label ?country .
+}
+ORDER BY DESC(?deaths)

@@ -1,0 +1,12 @@
+# storms that influenced a later disaster in the same area, with the lag and overlap
+PREFIX v: <https://w3id.org/storms/vocab/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX cascades: <https://w3id.org/storms/vocab/cascades/>
+
+SELECT ?storm ?later ?days ?overlap WHERE {
+  ?k a v:EventCascade ; v:fromEvent ?s ; v:toEvent ?f ; cascades:days ?days ; cascades:overlap_pct ?overlap .
+  ?s a v:Storm ; rdfs:label ?storm .
+  ?f rdfs:label ?later .
+}
+ORDER BY DESC(?overlap)
+LIMIT 1000

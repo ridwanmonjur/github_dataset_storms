@@ -1,0 +1,7 @@
+# why values are empty: rows per status
+SELECT ?status (COUNT(*) AS ?n) WHERE {
+  ?row ?p ?status .
+  FILTER(STRENDS(STR(?p), "_status"))
+}
+GROUP BY ?status
+ORDER BY DESC(?n)

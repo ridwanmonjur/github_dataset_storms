@@ -1,0 +1,77 @@
+emdat:
+  csv: linked/emdat.csv
+  key:
+  - disasterno
+  - iso3
+  references: []
+geodisasters:
+  csv: linked/geodisasters.csv
+  key: []
+  references:
+  - columns:
+    - disasterno
+    - iso3
+    table: emdat
+hdi:
+  csv: clean/hdi.csv
+  key:
+  - iso3
+  - year
+  references: []
+wdi:
+  csv: clean/wdi.csv
+  key:
+  - iso3
+  - year
+  references: []
+wgi:
+  csv: clean/wgi.csv
+  key:
+  - iso3
+  - year
+  references: []
+lecz:
+  csv: clean/lecz.csv
+  key:
+  - iso3
+  - year
+  - elevation_source
+  - urban_source
+  - urban_class
+  - zone
+  references: []
+event_points:
+  csv: linked/event_points.csv
+  key:
+  - disasterno
+  - iso3
+  references:
+  - columns:
+    - disasterno
+    - iso3
+    table: emdat
+unit_features:
+  csv: linked/unit_features.csv
+  key:
+  - unit
+  - iso3
+  references:
+  - columns:
+    - disasterno
+    - iso3
+    table: emdat
+cascades:
+  csv: linked/cascades.csv
+  key:
+  - from_disasterno
+  - to_disasterno
+  - iso3
+  references:
+  - columns:
+    - from_disasterno
+    - iso3
+    table: emdat
+  - columns:
+    - to_disasterno
+    - iso3
+    table: emdat

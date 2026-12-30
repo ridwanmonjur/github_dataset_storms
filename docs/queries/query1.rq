@@ -1,0 +1,16 @@
+# storms that followed Typhoon Haiyan through chains of influence (floods and landslides between them), by country, with its population read live from Wikidata
+PREFIX v: <https://w3id.org/storms/vocab/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?country ?wikidata (COUNT(DISTINCT ?later) AS ?storms) (MAX(?pop) AS ?population) WHERE {
+  ?t rdfs:label "HAIYAN 2013" .
+  ?x a v:UnitExposure ; v:track ?t ; v:event ?e .
+  ?e v:influences+ ?later .
+  ?later a v:Storm ; v:hitCountry ?c .
+  ?c rdfs:label ?country ; owl:sameAs ?wikidata .
+  SERVICE <https://query.wikidata.org/sparql> { ?wikidata wdt:P298 ?iso3 ; wdt:P1082 ?pop }
+}
+GROUP BY ?country ?wikidata
+ORDER BY DESC(?storms)

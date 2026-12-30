@@ -1,0 +1,84 @@
+disasterno,iso3,track_sid,reason,note
+2005-0540,THA,2005262N13127,named_storm,rule gave Vicente; EM-DAT names Damrey
+2007-0439,GTM,2007244N12303,named_storm,rule gave Dean; EM-DAT names Felix
+2012-0005,MDG,2012018S16041,named_storm,rule gave Chanda; EM-DAT names Funso
+2012-0260,PHL,2012209N11131,named_storm,rule gave Vicente; EM-DAT names Saola (Gener)
+2014-0390,CHN,2014254N10142,named_storm,rule gave an unnamed track; EM-DAT names Kalmaegi
+2018-0484,VNM,2018321N10113,named_storm,rule gave Usagi; EM-DAT names Toraji
+2020-0411,LAO,2020281N14126,named_storm,rule gave Noul; EM-DAT names Linfa
+2020-0411,VNM,2020281N14126,named_storm,rule gave Noul; EM-DAT names Linfa
+2020-0474,MEX,2020306N15288,named_storm,rule gave Zeta; EM-DAT names Eta
+2014-0330,CHN,2014260N13135,named_storm,rule gave Kalmaegi; EM-DAT names Fung-Wong (Mario)
+2000-0257,PHL,2000138N16119,checked,Biring: the rule's Longwang passes 14 km off in the window
+2000-0785,IND,2000331N09092,checked,depression 03B: the one unnamed track over the units
+2000-0831,LKA,2000358N08086,checked,depression BOB 06: the one unnamed track over the units
+2002-0878,PHL,2002222N11131,checked,TD Milenyo: the one unnamed depression track 6 km off
+2004-0103,MDG,2004061S12072,checked,Galifo is EM-DAT's spelling of Gafilo
+2004-0131,BRA,2004086S29318,checked,Catarina: IBTrACS leaves it unnamed
+2007-0346,PHL,2007216N18138,checked,Chedeng and Dodong: Pabuk is Chedeng (PAGASA)
+2011-0228,MEX,2011170N12263,checked,Beatrix is EM-DAT's spelling of Beatriz
+2013-0036,PHL,2013001N04141,checked,Auring is PAGASA's name for Sonamu
+2019-0534,VNM,2019302N11118,checked,Matmo: IBTrACS names it BULBUL:MATMO
+2021-0645,IRN,2021267N18094,checked,Shaheen: IBTrACS names it GULAB:SHAHEEN-GU
+2021-0645,OMN,2021267N18094,checked,Shaheen: IBTrACS names it GULAB:SHAHEEN-GU
+2020-0452,PHL,2020288N13124,local_name,rule gave Linfa; Ofel is the unnamed depression over the units on 14 October
+2003-0823,PHL,2003212N12130,local_name,Ineng is PAGASA's name for Morakot (2003)
+2008-0621,PHL,2008193N20126,local_name,Helen is PAGASA's name for Kalmaegi (2008)
+2009-0373,PHL,2009251N16118,local_name,Maring is PAGASA's name for Mujigae (2009)
+2009-0374,PHL,2009254N14130,local_name,Nando is PAGASA's name for Koppu (2009)
+2018-0004,PHL,2017364N07138,local_name,Agaton (01W) is PAGASA's name for Bolaven (2018)
+2001-0054,PHL,2001047N09134,depression,Auring 2001: the one unnamed depression track over the units
+2001-0792,PHL,2001228N15118,depression,TD Jolina: the one unnamed depression track 90 km off
+2002-0285,OMN,2002126N09068,depression,ARB 01: the one unnamed track over the units
+2002-0702,IND,2002314N12083,depression,BOB 03: the one unnamed track over the units
+2002-0705,BGD,2002314N12083,depression,BOB 03: the one unnamed track 146 km off
+2002-0875,PHL,2002078N04138,depression,TD Caloy: the one unnamed depression track over the units
+2002-0877,PHL,2002199N08130,depression,TD Juan: the one unnamed depression track 9 km off
+2007-0245,PAK,2007172N15088,depression,Yemyin: IBTrACS leaves the track over the units unnamed
+2009-0521,PHL,2009324N06129,depression,TD Urduja: the one unnamed depression track 71 km off
+2013-0438,SOM,2013310N06066,depression,Cyclone 3A: the one unnamed track over the units
+2017-0142,PHL,2017104N11130,depression,TD 02W (Crising): the one unnamed track over the units
+2018-0455,PHL,2018358N07140,depression,TD Usman: the unnamed depression over the units (Pabuk passes 207 km off later)
+2019-0021,PHL,2019004N03175,depression,TD Amang (01W): the one unnamed depression track 67 km off
+2001-0584,IND,2001288N13084,depression,unnamed record: the one unnamed depression track over the units
+2005-0537,IND,2005260N20091,depression,unnamed record: the one unnamed depression track over the units
+2012-0385,BGD,2012285N21091,depression,unnamed record: the one unnamed depression track over the units
+2018-0202,IND,2018161N22092,depression,unnamed record: the one unnamed depression track 11 km off
+2018-0313,TWN,2018234N22119,depression,unnamed record: the one unnamed depression track over the units
+2006-0510,IND,2006264N23087;2006271N18089,two_storms,unnamed record: two depressions over or near the units in the window
+2006-0510,BGD,2006264N23087;2006271N18089,two_storms,unnamed record: two depressions 339 and 412 km off in the window
+2002-0590,SYC,2002247S03067,unnamed_single,unnamed record: Abaimba the one track in reach (Eberenz et al. the same)
+2005-0662,SPI,2005324N27312,unnamed_single,unnamed record: Delta reached the Canary Islands on 28 November
+2022-0367,CUB,2022154N21273,unnamed_single,unnamed record: the precursor of Alex the one track in reach
+2007-0591,AUS,2007058S12135;2007062S14119,two_storms,George and Jacob
+2009-0047,MDG,2009017S20043;2009017S15059,two_storms,Eric and Fanele
+2017-0326,TWN,2017206N13129;2017209N19118,two_storms,Nesat and Haitang
+2004-0462,BHS,,named_storm_absent,rule gave Frances; Ivan is not within 500 km in the window
+2006-0466,USA,,named_storm_absent,rule gave Beryl; Ernesto is not within 500 km in the window
+2008-0369,HKG,,named_storm_absent,rule gave Hagupit; Nuri is not within 500 km in the window
+2015-0459,USA,,named_storm_absent,rule gave Oho; Joaquin is not within 500 km in the window
+2016-0490,PHL,,named_storm_absent,rule gave Meranti; Megi (Helen) is not within 500 km in the window
+2017-0432,PHL,,named_storm_absent,rule gave Khanun; Lan (Paolo) is not within 500 km in the window
+2018-0347,PHL,,named_storm_absent,rule gave Mangkhut; Yagi is not within 500 km in the window
+2023-0490,RUS,,named_storm_absent,rule gave Lan; Khanun is not within 500 km in the window
+2000-0396,PHL,,named_storm_absent,Kirogi is not within 500 km in the window (Kai-Tak passes 251 km off)
+2003-0824,PHL,,named_storm_absent,Etau is not within 500 km in the window (Morakot passes 465 km off)
+2004-0609,PHL,,named_storm_absent,TD Winnie is not in IBTrACS within 500 km in the window (Nanmadol passes 130 km off)
+2005-0567,HTI,,named_storm_absent,Stan is not within 500 km in the window (Alpha passes over)
+2005-0585,HTI,,named_storm_absent,Wilma is not within 500 km in the window (Alpha passes 28 km off)
+2007-0457,JPN,,named_storm_absent,Wipha is not within 500 km in the window (Nari passes 164 km off)
+2008-0378,USA,,named_storm_absent,Hanna is not within 500 km in the window (Fay passes 85 km off)
+2009-0048,AUS,,named_storm_absent,Dominic is not within 500 km in the window (Ellie passes over)
+2009-0321,PHL,,named_storm_absent,Morakot is not within 500 km in the window (Goni passes 475 km off)
+2009-0360,PHL,,named_storm_absent,Dujuan (Labuyo) is not within 500 km in the window (Mujigae passes 118 km off)
+2012-0260,CHN,,named_storm_absent,Saola is not within 500 km in the window (Haikui passes over)
+2013-0261,CHN,,named_storm_absent,Cimaron (EM-DAT's Ciramon) is not within 500 km in the window (Soulik passes over)
+2016-0342,PHL,,named_storm_absent,Meranti (Ferdie) is not within 500 km in the window (Malakas passes 190 km off)
+2017-0381,BRB,,named_storm_absent,Irma is not within 500 km in the window (Jose passes 385 km off)
+2018-0201,CHN,,named_storm_absent,Ewiniar is not within 500 km in the window (Son-Tinh passes over)
+2019-0521,JPN,,named_storm_absent,Faxai is not within 500 km in the window (Hagibis passes 208 km off)
+2020-0483,MEX,,named_storm_absent,Zeta is not within 500 km in the window (Gamma and Delta pass over)
+2022-0227,USA,,named_storm_absent,unnamed general storm: the rule's Malakas is a western Pacific track far from the units
+2001-0771,USA,,uncertain,unnamed general storm with a month-long window: Barry passes over but the record may be another storm
+2002-0424,KOR,,uncertain,unnamed general storm: Nakri passes 229 km off with four points
+2021-0698,VNM,,uncertain,TD Twe: an unnamed depression passes 257 km off; not confirmed as the record's storm

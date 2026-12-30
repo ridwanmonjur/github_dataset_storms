@@ -1,0 +1,31 @@
+# The eight main classes of the knowledge graph, grouped by the components of disaster risk, and the classes under each.
+# run5_build_outputs.py adds this file to the vocabulary and checks that every class of the graph is under one main class.
+@prefix v: <https://w3id.org/storms/vocab/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+v:Event a rdfs:Class ; rdfs:label "Event" ; rdfs:comment "A disaster event of EM-DAT; its storms are also of class Storm." .
+v:Entity a rdfs:Class ; rdfs:label "Entity" ; rdfs:comment "A thing the records name: a country (owl:sameAs Wikidata), an IBTrACS track." .
+v:SourceRecord a rdfs:Class ; rdfs:label "SourceRecord" ; rdfs:comment "A row of a source, as the source gives it." .
+v:Location a rdfs:Class ; rdfs:label "Location" ; rdfs:comment "Where a storm struck a country: its coordinate and its area." .
+v:Hazard a rdfs:Class ; rdfs:label "Hazard" ; rdfs:comment "The storm's physical hazard over its area and days." .
+v:Exposure a rdfs:Class ; rdfs:label "Exposure" ; rdfs:comment "The population and assets in the storm's area." .
+v:Vulnerability a rdfs:Class ; rdfs:label "Vulnerability" ; rdfs:comment "The development, economy and governance of the storm's country, and of its event area, in the storm's year." .
+v:Cascade a rdfs:Class ; rdfs:label "Cascade" ; rdfs:comment "An influence of one disaster on a later one in the same area." .
+
+v:Storm a rdfs:Class ; rdfs:label "Storm" ; rdfs:subClassOf v:Event .
+v:Country a rdfs:Class ; rdfs:label "Country" ; rdfs:subClassOf v:Entity .
+v:Track a rdfs:Class ; rdfs:label "Track" ; rdfs:subClassOf v:Entity .
+
+v:DisasterRecord rdfs:subClassOf v:SourceRecord .
+v:AffectedUnit rdfs:subClassOf v:SourceRecord .
+
+v:EventLocation rdfs:subClassOf v:Location .
+
+v:UnitExposure rdfs:subClassOf v:Exposure .
+v:CoastalPopulation rdfs:subClassOf v:Exposure .
+
+v:HumanDevelopment rdfs:subClassOf v:Vulnerability .
+v:Economy rdfs:subClassOf v:Vulnerability .
+v:Governance rdfs:subClassOf v:Vulnerability .
+
+v:EventCascade rdfs:subClassOf v:Cascade .

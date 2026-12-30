@@ -1,0 +1,147 @@
+Notes on the pipeline code: what the one-line comments and docstrings leave out.
+
+=== constants.py ===
+
+Paths and constants shared by run2 to run4. Imported, not run.
+
+AREAS / EVENT_POINTS: written by run2's clean__emdat_hdi_wdi_wgi_geodisasters_lecz__to_csv() for Geo-Disasters, read by run2's links, run3 and run4: one area and one coordinate per
+event x country.
+
+HAZARDS: EM-DAT's 11 storm subtypes are the events; every other disaster (coastal floods too, EM-DAT type Flood) stays in the table
+without a hazard, as a cascade partner only.
+
+NOT_COVERED: gap reasons meaning the product does not cover the place or time (status not_covered); the rest are not_recorded.
+
+LAG_DAYS / CASCADE_TYPES: cascades (Jaeger et al. 2025) join records of Jaeger's hazard types only (Table 2: no wildfires, epidemics or
+technological disasters) whose start dates are at most LAG_DAYS apart.
+
+Code written out where it is used (once shared helpers):
+- Status rule (run2's event points, every extract's save in run3 and run4): from a value and its gap reason, if any: KEPT_AS_STATUS as
+  given, not_covered (NOT_COVERED), not_recorded (any other reason, or a blank), zero, reported; a blank is never read as 0.
+- Storm rows (run3, statistics): EM-DAT storms (HAZARDS), one row per event x country, with its coordinate from event_points.csv
+  (coord_lat, coord_lon; none without) and its possible start dates (date_lo, date_hi).
+- Extract table (run3's GTSM and Earth Engine reads): one row per unit, indexed by disasterno and iso3: every <f>_gap
+  not_applicable where the extract does not read the subtype, else not_extracted until read; rows already read in its file kept, except
+  those with an error, a layer not yet available or a field new to the extract (read again). Saved with each field's <f>_gap kept only
+  where the field is empty, and its <f>_status.
+- Step runner (run2, run3): runs (name, step) in order, each step's failure reported and the next run; everything printed also goes to
+  logs/<script>_<timestamp>.log; exits 1 when a step failed.
+
+=== run2_clean_link.py ===
+
+Module: cleans every raw file in datasets/raw/ into datasets/clean/<source>.csv, with the event areas (geodisasters_areas.gpkg) and
+points (datasets/linked/event_points.csv), then links them: each record's event area and the cascades -> datasets/linked/ (it never
+overwrites datasets/clean/).
+
+SPECS: one spec per dataset. columns: raw name -> database name, the only columns kept; name: the cleaned file,
+datasets/clean/<name>.csv; numeric: numbers (blank stays null, never 0); nonnegative: counts and amounts, |x| for negative entries;
+dates: parsed, timezone dropped; dated_by: the column that dates a row, cut to FIRST_YEAR-LAST_YEAR (a year, or a date's year); min_rows:
+row-count assertion. The HDI holds income and life expectancy; area population replaces national density; government effectiveness is
+the WGI measure tied to disaster outcomes. geocoding_q is the unit's quality flag (Teber et al. 2025): 1 EM-DAT's GAUL id, 2 a GeoNames
+name matching a GAUL unit, 3 matched only through its province's name, 4 GeoNames only.
+
+FIRST_YEAR / LAST_YEAR: the database covers 1990-2023: the HDI starts in 1990; later years lack the event-area extracts and HDI, and
+EM-DAT still revises recent impacts.
+clean__emdat_hdi_wdi_wgi_geodisasters_lecz__to_csv(): standard steps first, each on every dataset or on the ones it names (HDI wide ->
+long; spec columns kept and renamed; dates; year in any form; iso3; numbers; |x| for counts and amounts; EM-DAT's damage from '000 US$
+to US$; disasterno without the country suffix for EM-DAT / Geo-Disasters; rows dated outside FIRST_YEAR-LAST_YEAR dropped; HDI / WDI /
+WGI cut to every EM-DAT storm country-year), then each dataset's own branch, then the CSV.
+- LECZ: each country's share of people below 10 m from the raw workbook, one column per population map (LECZ_SHEETS).
+- Geo-Disasters: each unit's point inside its largest part and its geodesic area (centroids of island groups fall at sea, date-line
+  units wrap the globe). Exact duplicates dropped; a unit's country mapped to EM-DAT's code for its event when EM-DAT lists only the
+  alias (ISO_TO_EMDAT: Serbia and Montenegro, pre-2011 Sudan, Hong Kong, Canary Islands, Azores, Pakistan-administered Kashmir coded IND
+  in GAUL); units in a country that is not one of their event's countries dropped (geocoding errors); units dated outside
+  FIRST_YEAR-LAST_YEAR dropped (Geo-Disasters has no date: a unit takes its event's EM-DAT start year, else the year in its EM-DAT id).
+  Units of events missing from EM-DAT are kept. Only the units of storms and of the records that may cascade with one are kept: every
+  record of CASCADE_TYPES in a storm's country whose start date (Jaeger et al.: a missing day is the 1st) lies within LAG_DAYS of the
+  storm's (create__emdat_geodisasters__cascades() tests their areas). The kept units are dissolved into one area per event x country (simplified to
+  AREA_TOLERANCE_DEG), the area the cascades read, with its worst unit's quality flag (AREAS). Every storm x country gets
+  a row with one coordinate: a point inside its largest affected unit, else EM-DAT's own point, else none (coord_status not_recorded)
+  (EVENT_POINTS).
+
+OVERLAP_MIN: cascades (Jaeger et al. 2025) are EM-DAT records of CASCADE_TYPES in the same country whose Geo-Disasters areas overlap by at
+least OVERLAP_MIN (the higher of the two fractions of each area covered by their intersection) and whose start dates are at most LAG_DAYS
+apart.
+
+link__emdat_geodisasters__areas(), event areas: area_source and area_quality added to every storm x country row of EVENT_POINTS: units where the record has Geo-Disasters
+units that do not cross the date line, with the weakest grade of its units; point_buffer where it has only a coordinate (EM-DAT's point,
+or units across the date line), no grade; empty without a coordinate. run3 grades the area so defined.
+
+create__emdat_geodisasters__cascades(): influences between EM-DAT records with a storm at one end, as Jaeger et al. (2025) find them in their code (step1_2a,
+step1_2b, step1_3): records of the same country whose Geo-Disasters areas overlap by at least OVERLAP_MIN (intersection over the smaller
+area, areas in Web Mercator, EPSG:3857) and whose start dates (a missing day is the 1st) are at most LAG_DAYS apart, from the record that
+started on or before the other (both ways for a tie); their chained events are the closure of these edges. Records without units have no
+area, so no link. Jaeger's influence is get_influencing_records. A partner whose type the storm's record lists (ASSOCIATED) is named by
+EM-DAT. Only influences with a storm at one end are kept. Then EM-DAT is cut to the storms and their cascade partners (the
+cascades' foreign keys need the partners) and Geo-Disasters to the storms' units (the partners' units served only the cascades); EM-DAT's own point serves only event_points (run2's clean__emdat_hdi_wdi_wgi_geodisasters_lecz__to_csv()), so it leaves the table.
+
+=== run3_extract_measures.py ===
+
+Module: GTSM and Earth Engine measures per administrative unit, then each record's hazard agreement and area grade. Nothing is read
+over a record's whole area (since 2026-12-04); per-record features are built from the units in the statistics project.
+
+prepare__geodisasters__units(): each record's Geo-Disasters units as rows of their own (<disasterno>#<n>, numbered within the record
+and country, so a unit's key is unit and iso3); units across the date line dropped. UNIT_AREAS is reused while it is newer than the
+raw units and the cleaned EM-DAT; otherwise build__geodisasters__units() simplifies the units and gives each its point and geodesic area.
+
+Windows: EM-DAT dates padded 1 day each side, at most 14 days; without a start day the whole start month.
+
+extract__gtsm_emdat_geodisasters__storm_surge(): GTSM per unit of the surge subtypes: the years missing from the cache fetched first
+(GTSM_WORKERS CDS requests at once, the queue's limit), then every row read from the cache -> unit_gtsm_read.csv.
+
+extract__era5_srtm_ghsl_gpw_imerg_merra2_lecz_ibtracs_emdat_geodisasters__layers(): one Earth Engine pass per unit -> unit_gee_read.csv,
+resumable per layer (a row reads only its layers never read, failed or not yet available: RESUME_GAPS), deadliest first, saved every 50
+rows.
+- Each subtype reads only its LAYERS; footprints by FOOTPRINT_LAYERS and the thresholds of the paper's table.
+- Every read at its stated scale with MAX_PIXELS, never bestEffort; a unit smaller than four cells is read at SMALL_AREA_SCALE_M.
+- Loss index: Klawa & Ulbrich (2003) Eq. 2 summed over days: GPWv4 population x (daily max / v98 - 1)^3 above v98.
+- Convective: per hour CAPE, wind shear 10 m-500 hPa, the total totals index; WMAXSHEAR = sqrt(2 CAPE) x shear (Taszarek et al.
+  2020b), severe above WMAXSHEAR_SEVERE.
+- LECZ: share of the unit's land in LECZ v3's contiguous 0-10 m zone, from the grid on disk.
+- Best track (TRACK_SUBTYPES): the IBTrACS storm EM-DAT names within 500 km of the unit in the window, else the closest; Holland's
+  (1980) wind around its points over the unit (model__ibtracs__holland_wind), its closest point and whole track.
+
+merge__units__reads(): both reads beside each unit's record and administrative codes -> unit_features.csv.
+
+agree__units__hazard(): no Earth Engine. Each record's main hazard is the first of MAIN_HAZARDS (Holland gale wind, ERA5 gale gust,
+IMERG heavy rain) that reached anyone in its units (hazard_share_basis); area_hazard_unit_share is the share of its read units with
+anyone under it, area_hazard_people_share the share of their people under it. Gaps: crosses_date_line (units only across the date
+line), not_applicable (no units), no_hazard_map. Grade A: districts, geocoding 1-2 and unit share >= HAZARD_MAJORITY; C: point buffer
+or geocoding 4; none without an area; else B -> EVENT_POINTS.
+
+=== run4_build_outputs.py ===
+
+Module: builds the outputs from datasets/clean/ and datasets/linked/, with the keys of docs/schema.yaml: the SQLite database, the RDF
+knowledge graph (with its checks) and the public release without EM-DAT (datasets/outputs/release/).
+
+DICTIONARY: every column of every table, its kind, unit and meaning (every _gap and _status column too), and each status and gap value
+(table *).
+
+load__all_tables__checked(): docs/schema.yaml and its tables whose CSV exists (an extract not run yet is left out, named). A CSV of ours: only an empty cell
+is missing (a literal NA, the North Atlantic basin, stays text); whole numbers with gaps stay whole (Int64, not float), so the database,
+the graph and the release type them as integers. Every column of every table must be described in the data dictionary, and nothing
+described that no table has.
+
+build__all_tables__sqlite(): every table into datasets/outputs/storms.sqlite with its primary and foreign keys: SQLite rejects a primary key empty
+or repeated, then its foreign-key check finds any foreign key pointing at no row (an empty one, a source row matched to no storm, points
+nowhere by design).
+
+Knowledge graph names: rows <NS{table}/{key}>, things <NS{kind}/{id}> (event, country, track), vocabulary <NS vocab/...>; NS is to be
+registered at w3id.org. A table's class is CLASSES[table]; the things its key columns name are linked by LINKS; FACTS are the relations
+between things.
+
+write__all_tables_wikidata__triples(): every triple, as N-Triples lines (valid Turtle): rows typed by their table's class, their values as properties (a date or
+time typed, anything else typed by Python; a status is its text), links to the things their keys name, foreign keys as edges to the rows
+they name; then the things, typed, labelled and linked (FACTS, Wikidata). Labels of things come from EM-DAT (in the full graph) and
+IBTrACS; storms are the events of event_points.
+
+build__all_tables__shacl_shapes(): SHACL shapes from schema.yaml: each table's class, its key columns present once, every column at most once, numbers typed,
+links pointing at things of the right kind, foreign keys at rows of the right class.
+
+build__all_tables__graph(): the graph -> path (gzipped Turtle, line by line so memory stays flat), checked to hold one node of a table's class per row
+of its CSV; beside it the vocabulary (the main classes of docs/main_classes.ttl, every table's class, every property with its label, its
+table and its QUDT unit from the column name's ending; US dollars, nominal, as a QUDT currency) and the SHACL shapes.
+
+build__all_tables_but_emdat__release(): the public tables: every table but emdat, without its foreign keys to emdat (EM-DAT's own points blanked before: the row
+stays, coord_source emdat says where the point is); no other table holds an EM-DAT value. With the data dictionary and the supplement
+(how every column was read). Files of an earlier release are removed first.
